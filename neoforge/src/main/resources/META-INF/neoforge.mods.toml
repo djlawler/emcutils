@@ -25,13 +25,13 @@ config = "emcutils-common.mixins.json"
 [[dependencies.emcutils]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[26.4,)"
 side = "CLIENT"
 
 [[dependencies.emcutils]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[26.4,)"
 side = "CLIENT"
 
 [[dependencies.emcutils]]

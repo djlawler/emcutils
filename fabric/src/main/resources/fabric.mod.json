@@ -30,7 +30,7 @@
 	],
 	"accessWidener": "emcutils.accesswidener",
 	"depends": {
-		"minecraft": ">=26.3",
+		"minecraft": ">=26.4",
 		"fabric-api": "*",
 		"midnightlib": ">=1.6.6"
 	},
