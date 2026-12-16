@@ -88,7 +88,7 @@ public class EMCUtilsNeoForge {
 		event.modifyMatching(
 	    //x -> true,
 			(item, components) -> true,
-			builder -> builder.set(USABLE_ITEM.get(), UsableItems.UsableItem.ITEM)
+			(builder, registries, item) -> builder.set(USABLE_ITEM.get(), UsableItems.UsableItem.ITEM)
 		);
 	}
 }

@@ -1,32 +1,32 @@
 [versions]
-minecraft = '26.2'
+minecraft = '26.3'
 
 [libraries]
 # MC, loaders, and mappings
 minecraft = { module = 'com.mojang:minecraft', version.ref = 'minecraft' }
 # https://fabricmc.net/develop
-fabric_loader = 'net.fabricmc:fabric-loader:0.19.3'
-fabric_api = 'net.fabricmc.fabric-api:fabric-api:0.156.0+26.2'
+fabric_loader = 'net.fabricmc:fabric-loader:0.20.1'
+fabric_api = 'net.fabricmc.fabric-api:fabric-api:0.169.4+26.3'
 # https://neoforged.net
-neoforge = 'net.neoforged:neoforge:26.2.0.41-beta'
+neoforge = 'net.neoforged:neoforge:26.3.0.99'
 
 # Fabric subproject
 # https://modrinth.com/mod/midnightlib/versions?l=fabric
-midnightlib = 'maven.modrinth:midnightlib:1.9.3+26.2-fabric'
+midnightlib = 'maven.modrinth:midnightlib:1.10.1+26.3-fabric'
 # https://modrinth.com/mod/modmenu/versions?l=fabric
-modmenu = 'maven.modrinth:modmenu:20.0.1'
+modmenu = 'maven.modrinth:modmenu:20.0.3'
 
 # Journey subproject
 # https://jm.gserv.me/service/rest/repository/browse/maven-public/info/journeymap/journeymap-api-fabric/
-journeymap_api = 'info.journeymap:journeymap-api-fabric:2.0.0-26.2-pre-1-SNAPSHOT'
+journeymap_api = 'info.journeymap:journeymap-api-fabric:2.0.0-26.3-pre-1-SNAPSHOT'
 # https://modrinth.com/mod/journeymap/versions?l=fabric
-journeymap = 'maven.modrinth:journeymap:26.2-6.0.2+fabric'
+journeymap = 'maven.modrinth:journeymap:26.3-6.0.12+fabric'
 
 # Xaero subproject
 # https://modrinth.com/mod/xaeros-minimap/versions?l=fabric
-xaeros_minimap = 'maven.modrinth:xaeros-minimap:fabric-26.2-26.4.2'
+xaeros_minimap = 'maven.modrinth:xaeros-minimap:fabric-26.3-26.6.3'
 # https://modrinth.com/mod/xaeros-world-map/versions?l=fabric
-xaeros_world_map = 'maven.modrinth:xaeros-world-map:fabric-26.2-1.44.2'
+xaeros_world_map = 'maven.modrinth:xaeros-world-map:fabric-26.3-1.47.3'
 
 [plugins]
 architectury_plugin = 'architectury-plugin:3.5-SNAPSHOT'
