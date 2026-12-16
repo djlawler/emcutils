@@ -1,12 +1,10 @@
 # Gradle files
-.gradle/
+.gradle/*
+!.gradle/workflows/
 build/
 out/
 classes/
 *.launch
-gradle/wrapper
-gradlew
-gradlew.bat
 
 # IntelliJ IDEA files
 .idea/
