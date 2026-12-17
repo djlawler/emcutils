@@ -12,7 +12,6 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -26,6 +25,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ResolvableProfile;
 import org.apache.commons.lang3.math.NumberUtils;
 import org.jspecify.annotations.NonNull;
+import net.minecraft.client.gui.GuiPipeline;
 
 import java.util.UUID;
 
@@ -73,9 +73,11 @@ public class VaultScreen extends AbstractContainerScreen<VaultScreenHandler> imp
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-		this.extractBackground(context, mouseX, mouseY, delta);
-		super.extractRenderState(context, mouseX, mouseY, delta);
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		int mouseX = context.mouseX();
+		int mouseY = context.mouseY();
+		this.extractBackground(context);
+		super.extractRenderState(context);
 
 		for (int i = 4; i > 0; i--) {
 			if (vaultPage > i) {
@@ -94,7 +96,7 @@ public class VaultScreen extends AbstractContainerScreen<VaultScreenHandler> imp
 			}
 		}
 
-		this.extractTooltip(context, mouseX, mouseY);
+		//this.extractTooltip(context);
 	}
 
 	private void drawButton(GuiGraphicsExtractor context, ItemStack button, int mouseX, int mouseY, int buttonX, String amountText) {
@@ -114,10 +116,10 @@ public class VaultScreen extends AbstractContainerScreen<VaultScreenHandler> imp
 	}
 
 	@Override
-	public void extractBackground(@NonNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+	public void extractBackground(@NonNull GuiGraphicsExtractor context) {
 		int x = (width - imageWidth) / 2;
 		int y = (height - imageHeight) / 2;
-		context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+		context.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
 	}
 
 	@Override

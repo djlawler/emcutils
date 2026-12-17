@@ -20,18 +20,21 @@ public class VaultScreenHandler extends AbstractContainerMenu {
 
 		for (int row = 0; row < 6; ++row) {
 			for (int column = 0; column < 9; ++column) {
-				this.addSlot(new Slot(inventory, column + row * 9, 8 + column * 18, 18 + row * 18));
+				this.addSlot(new Slot(inventory, column + row * 9, 8 + column * 18, 18 + row * 18,
+					Slot.Section.INVENTORY));
 			}
 		}
 
 		for (int row = 0; row < 3; ++row) {
 			for (int column = 0; column < 9; ++column) {
-				this.addSlot(new Slot(playerInventory, column + row * 9 + 9, 8 + column * 18, 103 + row * 18 + i));
+				this.addSlot(new Slot(playerInventory, column + row * 9 + 9, 8 + column * 18, 103 + row * 18 + i,
+					Slot.Section.INVENTORY));
 			}
 		}
 
 		for (int row = 0; row < 9; ++row) {
-			this.addSlot(new Slot(playerInventory, row, 8 + row * 18, 161 + i));
+			this.addSlot(new Slot(playerInventory, row, 8 + row * 18, 161 + i,
+				Slot.Section.INVENTORY));
 		}
 	}
 

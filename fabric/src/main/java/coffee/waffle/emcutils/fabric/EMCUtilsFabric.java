@@ -11,7 +11,9 @@ import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.WritableRegistry;
 
 import static coffee.waffle.emcutils.Util.LOG;
 import static coffee.waffle.emcutils.Util.MODID;
@@ -42,7 +44,8 @@ public class EMCUtilsFabric implements ClientModInitializer {
 			);
 		});
 
-		MenuScreens.register(VaultScreen.GENERIC_9X7, VaultScreen::new);
+		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN,
+			 VaultScreen.GENERIC_9X7, VaultScreen::new);
 
 		LOG.info("Initialized " + MODID);
 	}

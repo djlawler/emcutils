@@ -20,7 +20,7 @@ public final class Nameplates {
 		PlayerInfo entry = null;
 		for (PlayerInfo playerListEntry : playerList) {
 			List<Component> siblings = playerListEntry.getTabListDisplayName().getSiblings();
-			if (siblings.getFirst().contains(player.getName())) {
+			if (siblings.getFirst().getString().contains(player.getName().getString())) {
 				entry = playerListEntry;
 			}
 		}
