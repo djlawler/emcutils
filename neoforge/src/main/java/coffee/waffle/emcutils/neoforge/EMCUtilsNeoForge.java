@@ -6,6 +6,7 @@ import coffee.waffle.emcutils.feature.VaultScreen;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -13,10 +14,11 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
+import coffee.waffle.emcutils.feature.VaultScreen;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -29,8 +31,11 @@ import static coffee.waffle.emcutils.Util.MODID;
 
 @Mod(MODID)
 public class EMCUtilsNeoForge {
-	public static final DeferredRegister<DataComponentType<?>> COMPONENTS =
-		DeferredRegister.create(BuiltInRegistries.DATA_COMPONENT_TYPE, MODID);
+	public static final DeferredRegister<DataComponentType<?>> COMPONENTS;
+
+	static {
+		COMPONENTS = DeferredRegister.create(BuiltInRegistries.DATA_COMPONENT_TYPE, MODID);
+	}
 
 	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Object>> USABLE_ITEM =
 		COMPONENTS.register("usable_item", () ->
@@ -39,10 +44,13 @@ public class EMCUtilsNeoForge {
 				.build()
 		);
 
-	public EMCUtilsNeoForge(ModContainer container, IEventBus modBus) {
+	public static final DependentDeferredRegister.MenuScreen MENU_SCREENS =
+		DependentDeferredRegister.createMenuScreens(MODID);
+
+		public EMCUtilsNeoForge(ModContainer container, IEventBus modBus) {
 		modBus.addListener(this::clientSetupEvent);
-		modBus.addListener(this::registerScreen);
 		modBus.addListener(this::componentEvent);
+		MENU_SCREENS.registerScreen(VaultScreen.GENERIC_9X7, VaultScreen::new);
 
 		COMPONENTS.register(modBus);
 
@@ -51,6 +59,7 @@ public class EMCUtilsNeoForge {
 		movePacks("vt-dark-vault", "dark-ui-vault");
 
 		LOG.info("Initialized " + MODID);
+
 	}
 
 	private static void movePacks(String... packs) {
@@ -73,11 +82,6 @@ public class EMCUtilsNeoForge {
 	}
 
 	@SubscribeEvent
-	public void registerScreen(RegisterMenuScreensEvent event) {
-		event.register(VaultScreen.GENERIC_9X7, VaultScreen::new);
-	}
-
-	@SubscribeEvent
 	public void clientSetupEvent(FMLClientSetupEvent event) {
 		Util.runResidenceCollector();
 	}
@@ -86,7 +90,7 @@ public class EMCUtilsNeoForge {
 	public void componentEvent(ModifyDefaultComponentsEvent event) {
 		// this is deprecated
 		event.modifyMatching(
-	    //x -> true,
+			//x -> true,
 			(item, components) -> true,
 			(builder, registries, item) -> builder.set(USABLE_ITEM.get(), UsableItems.UsableItem.ITEM)
 		);
