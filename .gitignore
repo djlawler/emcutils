@@ -1,5 +1,8 @@
 # Gradle files
 .gradle/*
+fabric/.gradle
+common/.gradle
+neoforge/.gradle
 !.gradle/workflows/
 build/
 out/
