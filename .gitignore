@@ -9,6 +9,7 @@ out/
 classes/
 *.launch
 
+
 # IntelliJ IDEA files
 .idea/
 *.iml
@@ -32,3 +33,4 @@ run/
 generated/
 .architectury-transformer/
 *.jar
+!gradle/wrapper/gradle-wrapper.jar
