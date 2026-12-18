@@ -1,5 +1,6 @@
 package coffee.waffle.emcutils.feature;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -12,7 +13,8 @@ public class VaultScreenHandler extends AbstractContainerMenu {
 	private final Container inventory = new SimpleContainer(9 * 6);
 	private final int rows = 6;
 
-	public VaultScreenHandler(int syncId, Inventory playerInventory) {
+	public VaultScreenHandler(int syncId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
+
 		super(VaultScreen.GENERIC_9X7, syncId);
 		checkContainerSize(inventory, rows * 9);
 		inventory.startOpen(playerInventory.player);
@@ -36,6 +38,10 @@ public class VaultScreenHandler extends AbstractContainerMenu {
 			this.addSlot(new Slot(playerInventory, row, 8 + row * 18, 161 + i,
 				Slot.Section.INVENTORY));
 		}
+	}
+
+	public VaultScreenHandler(int syncId, Inventory playerInventory) {
+		this(syncId, playerInventory, null);
 	}
 
 	public boolean stillValid(Player player) {

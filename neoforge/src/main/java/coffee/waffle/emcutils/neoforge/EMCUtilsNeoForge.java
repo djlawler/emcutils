@@ -3,10 +3,18 @@ package coffee.waffle.emcutils.neoforge;
 import coffee.waffle.emcutils.Util;
 import coffee.waffle.emcutils.feature.UsableItems;
 import coffee.waffle.emcutils.feature.VaultScreen;
+import coffee.waffle.emcutils.feature.VaultScreenHandler;
 import com.mojang.serialization.MapCodec;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -14,11 +22,12 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
-import coffee.waffle.emcutils.feature.VaultScreen;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.neoforged.neoforge.registries.RegisterEvent;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -44,13 +53,11 @@ public class EMCUtilsNeoForge {
 				.build()
 		);
 
-	public static final DependentDeferredRegister.MenuScreen MENU_SCREENS =
-		DependentDeferredRegister.createMenuScreens(MODID);
+	public EMCUtilsNeoForge(ModContainer container, IEventBus modBus) {
 
-		public EMCUtilsNeoForge(ModContainer container, IEventBus modBus) {
 		modBus.addListener(this::clientSetupEvent);
 		modBus.addListener(this::componentEvent);
-		MENU_SCREENS.registerScreen(VaultScreen.GENERIC_9X7, VaultScreen::new);
+		modBus.addListener(this::registerScreens);
 
 		COMPONENTS.register(modBus);
 
@@ -60,7 +67,7 @@ public class EMCUtilsNeoForge {
 
 		LOG.info("Initialized " + MODID);
 
-	}
+		}
 
 	private static void movePacks(String... packs) {
 		try {
@@ -79,6 +86,17 @@ public class EMCUtilsNeoForge {
 				e.printStackTrace();
 			}
 		}
+	}
+	@SubscribeEvent
+	public void registerScreens(RegisterEvent event) {
+		event.register(ClientRegistries.MENU_SCREEN, helper -> {
+			Identifier key = BuiltInRegistries.MENU.getKey(VaultScreen.GENERIC_9X7);
+			assert key != null;
+			helper.register(
+				key,
+				(MenuScreens.ScreenConstructor<VaultScreenHandler, VaultScreen>) VaultScreen::new
+			);
+		});
 	}
 
 	@SubscribeEvent

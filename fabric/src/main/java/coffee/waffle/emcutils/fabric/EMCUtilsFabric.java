@@ -45,7 +45,7 @@ public class EMCUtilsFabric implements ClientModInitializer {
 		});
 
 		MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN,
-			 VaultScreen.GENERIC_9X7, VaultScreen::new);
+			VaultScreen.GENERIC_9X7, VaultScreen::new);
 
 		LOG.info("Initialized " + MODID);
 	}

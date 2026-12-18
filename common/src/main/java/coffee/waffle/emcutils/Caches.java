@@ -29,7 +29,6 @@ public final class Caches {
 
 	public static final LoadingCache<Player, Component> namePlateCache =
 		CacheBuilder.newBuilder()
-			.maximumSize(1024)
-			.expireAfterWrite(30, TimeUnit.SECONDS)
+			.maximumSize(1024).expireAfterWrite(java.time.Duration.ofSeconds(30))
 			.build(NAMEPLATE_CACHE_LOADER);
 }

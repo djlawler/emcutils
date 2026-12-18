@@ -19,7 +19,8 @@ abstract class ChatScreenMixin extends Screen {
 	}
 
 	@Inject(at = @At("HEAD"), method = "extractRenderState")
-	void emcutils$handleChatScreenRender(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+	void emcutils$handleChatScreenRender(GuiGraphicsExtractor context, CallbackInfo ci) {
+
 		ChatChannels.handleChatScreenRender(this, context);
 	}
 
